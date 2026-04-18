@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>GetIntern | Your B.Tech First Year Roadmap</title>
+  <style>
+    /* ---------- Theme ---------- */
+    :root{
+      --brand:#4285F4;
+      --brand-2:#DB4437;
+      --bg:#f4f7f9;
+      --bg-soft:#ffffff;
+      --text:#101218;
+      --muted:#5b6075;
+      --surface:#ffffff;
+      --ring: 0 0 0 2px rgba(66, 133, 244, 0.35);
+      --radius:14px;
+      --shadow-lg: 0 20px 50px rgba(0,0,0,.15);
+      --shadow-sm: 0 5px 20px rgba(0,0,0,.08);
+      --special: #F4B400; /* Yellow */
+      --special-2: #0F9D58; /* Green */
+    }
+    
+    /* ---------- Base ---------- */
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font: 16px/1.55 ui-sans-serif, -apple-system, Segoe UI, Roboto, Inter, system-ui, Arial, Noto Sans, Apple Color Emoji, Segoe UI Emoji;
+      color:var(--text);
+      background:var(--bg);
+      min-height:100dvh;
+      -webkit-font-smoothing:antialiased;
+      scroll-behavior:smooth;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    img,svg,video{max-width:100%;height:auto}
+    h1,h2,h3,p,li{overflow-wrap:anywhere;word-break:break-word}
+
+    .container{max-width:1100px;margin:0 auto;padding:0 clamp(16px, 4vw, 28px)}
+
+    .btn{
+      display:inline-flex;align-items:center;gap:.5rem;
+      background:linear-gradient(135deg,var(--brand),var(--brand-2));
+      color:#fff;border:0;border-radius:999px;padding:.8rem 1.2rem;
+      font-weight:700;letter-spacing:.2px;box-shadow: var(--shadow-sm);
+      transition: transform .12s ease, box-shadow .2s ease, opacity .2s;
+      cursor:pointer
+    }
+    .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+    .btn.secondary{
+      background:transparent;border:1px solid rgba(66, 133, 244, 0.45);
+      color:var(--text)
+    }
+    .chip{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .6rem;border-radius:999px;background:rgba(66, 133, 244, 0.12);color:var(--brand);font-weight:600;font-size:.8rem}
+    .glass{
+      background:rgba(255,255,255,.8);
+      border:1px solid rgba(66, 133, 244, 0.12);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow-sm);
+      backdrop-filter:saturate(1.4) blur(6px);
+    }
+    .text-brand{color:var(--brand)}
+    .text-brand-2{color:var(--brand-2)}
+    .text-special{color:var(--special)}
+    .text-special-2{color:var(--special-2)}
+
+    /* ---------- Header ---------- */
+    header{
+      position:sticky;top:0;z-index:50;background:rgba(255,255,255,.7);
+      backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid rgba(66, 133, 244, 0.12)
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:900}
+    .brand-logo{
+      width:28px;height:28px;border-radius:8px;background:conic-gradient(from 200deg,var(--brand),var(--brand-2),var(--brand));
+      box-shadow:0 6px 14px rgba(66, 133, 244, 0.35)
+    }
+    nav ul{display:flex;align-items:center;gap:1rem;list-style:none;margin:0;padding:0}
+    nav a{opacity:.85;padding:.4rem .6rem;border-radius:8px}
+    nav a.active,nav a:hover{opacity:1;background:rgba(66, 133, 244, 0.12)}
+    .menu-toggle{display:none}
+    @media (max-width:860px){
+      nav ul{
+        position:fixed;inset:64px 0 auto 0;background:var(--surface);
+        flex-direction:column;gap:0;border-bottom:1px solid rgba(66, 133, 244, 0.15);
+        transform:translateY(-120%);transition:.25s ease;padding:6px
+      }
+      body.menu-open nav ul{transform:translateY(0)}
+      .menu-toggle{display:inline-flex;background:transparent;border:1px solid rgba(66, 133, 244, 0.35);
+        border-radius:10px;padding:.45rem .6rem;gap:.5rem}
+      nav a{padding:.9rem 1rem}
+    }
+
+    /* ---------- Hero ---------- */
+    .hero{
+      padding:72px 0;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #e0f2fe, #fff);
+      color: #0b1020;
+    }
+    .hero-content{
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .hero-content h1 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+    }
+    .hero-content p {
+        font-size: clamp(1rem, 2vw, 1.25rem);
+        max-width: 60ch;
+        margin: 0 auto 1.5rem;
+        color: #4a5568;
+    }
+    
+    /* ---------- Sections ---------- */
+    section{padding:72px 0}
+    .section-title{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin-bottom:28px}
+    h2{font-size:clamp(24px,3vw,36px);margin:0}
+    .muted{color:var(--muted)}
+
+    .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr))}
+    .card{padding:24px;border-radius:14px;border:1px solid rgba(66, 133, 244, 0.14);background:var(--surface);box-shadow:var(--shadow-sm);cursor:pointer;}
+    .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+    .card h3{margin:.1rem 0 .35rem;font-size:1.1rem}
+    .card ul{padding-left:20px;color:var(--muted);font-size:0.95rem;margin-top:10px}
+    .icon{
+      font-size: 1.5rem;
+      width:40px;height:40px;display:grid;place-items:center;border-radius:10px;
+      background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 20px rgba(66, 133, 244, 0.25);
+      margin-bottom: 12px;
+    }
+    .special-card .icon{
+        background: linear-gradient(135deg, var(--special), var(--special-2));
+        box-shadow: 0 8px 20px rgba(244, 180, 0, 0.25);
+    }
+    .sub-section{
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 24px;
+        margin-top: 24px;
+    }
+
+    /* Tabs */
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;justify-content:center}
+    .tab{padding:.5rem .75rem;border:1px solid rgba(66, 133, 244, 0.3);border-radius:999px;background:transparent;cursor:pointer}
+    .tab[aria-selected="true"]{background:rgba(66, 133, 244, 0.15);font-weight:700}
+    .tab-panel{display:none}
+    .tab-panel.active{display:grid}
+
+    /* Roadmap Accordion */
+    .roadmap-accordion{display:grid;gap:16px;}
+    .accordion-item{
+        border:1px solid rgba(66, 133, 244, 0.14);
+        background:var(--surface);
+        border-radius:14px;
+        box-shadow:var(--shadow-sm);
+        transition: transform .15s ease, box-shadow .2s ease;
+    }
+    .accordion-item:hover{
+        transform:translateY(-2px);
+        box-shadow:var(--shadow-lg);
+    }
+    .accordion-header{
+        padding:20px;
+        cursor:pointer;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+    }
+    .accordion-header h3{margin:0;font-size:1.2rem}
+    .accordion-header .arrow{
+        transition: transform .3s ease;
+    }
+    .accordion-header.open .arrow{
+        transform: rotate(90deg);
+    }
+    .accordion-content{
+        max-height:0;
+        overflow:hidden;
+        transition:max-height .5s ease-out;
+    }
+    .accordion-content.open{
+        max-height:500px; /* A value large enough to fit content */
+        transition:max-height .5s ease-in;
+    }
+    .accordion-content ul{
+        padding:10px 20px 20px 40px;
+        margin:0;
+        color:var(--muted);
+    }
+    
+    /* Gallery */
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;justify-content:center}
+    .filter{padding:.45rem .7rem;border:1px solid rgba(66, 133, 244, 0.25);border-radius:999px;background:transparent;cursor:pointer}
+    .filter.active{background:rgba(66, 133, 244, 0.15);font-weight:700}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px,1fr));gap:12px}
+    .item{
+      aspect-ratio:4/3;border-radius:12px;
+      overflow:hidden;
+      position:relative;
+      background:linear-gradient(135deg, #dbeafe, #f0fdfa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      flex-direction: column;
+    }
+    .item .item-icon{
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: var(--brand);
+    }
+    .item[data-tags*="web"]{background:linear-gradient(135deg,#c7d2fe,#e0e7ff)}
+    .item[data-tags*="python"]{background:linear-gradient(135deg,#d1fae5,#ecfccb)}
+    .item[data-tags*="iot"]{background:linear-gradient(135deg,#fde68a,#fecaca)}
+    .item h4{
+      margin:0;
+      color:#0b1020;
+    }
+
+    /* Placement buttons */
+    .company-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      border: 1px solid rgba(66, 133, 244, 0.14);
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: transform .15s ease, box-shadow .2s ease;
+      cursor: pointer;
+    }
+    .company-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+    }
+    .company-btn .icon-svg {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 0.5rem;
+        fill: var(--brand);
+    }
+
+    /* FAQ */
+    .faq .q{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px;border-radius:12px;background:var(--surface);border:1px solid rgba(66, 133, 244, 0.15);cursor:pointer}
+    .faq .a{max-height:0;overflow:hidden;transition:max-height .3s ease, opacity .25s ease;opacity:.7;padding:0 10px}
+    .faq .open + .a{max-height:200px;padding:10px;opacity:1}
+
+    /* Contact */
+    form{display:grid;gap:10px}
+    input,textarea,select{
+      width:100%;padding:.8rem .9rem;border-radius:12px;background:var(--surface);
+      border:1px solid rgba(66, 133, 244, 0.18);color:var(--text)
+    }
+    input:focus,textarea:focus,select:focus{outline: none; box-shadow: var(--ring)}
+    .inline{display:flex;gap:10px;flex-wrap:wrap}
+    .inline > *{flex:1 1 220px}
+
+    /* Utilities */
+    .shadow-hover{transition:transform .15s ease, box-shadow .2s ease}
+    .shadow-hover:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+    .spacer{height:10px}
+    .right{margin-left:auto}
+    .progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--brand-2));width:0;z-index:100}
+    .to-top{position:fixed;right:16px;bottom:16px;display:none}
+    .to-top.show{display:inline-flex}
+    footer{padding:40px 0;color:var(--muted);text-align:center}
+
+    @media (prefers-reduced-motion: reduce){
+      *{transition:none!important;animation:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <!-- Header / Nav -->
+  <header class="glass">
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <span>GetIntern</span>
+      </div>
+      <button class="menu-toggle" id="menuBtn" aria-label="Toggle menu">☰ Menu</button>
+      <nav>
+        <ul id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#solutions">Platform</a></li>
+          <li><a href="#placements">Community</a></li>
+          <li><a href="#contact" class="btn" style="padding:.5rem 1rem">Join Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="hero">
+    <div class="container hero-content">
+      <span class="chip">For Technical Students</span>
+      <h1>From Classroom to Career: Your  <span class="text-brand">Roadmap</span></h1>
+      <p class="lead">
+        Don't just pass your exams. Build a career from day one. GetIntern provides the tools, resources, and connections you need to succeed.
+      </p>
+      <a class="btn" href="#roadmap">Start Your Journey</a>
+    </div>
+  </main>
+
+  <!-- Roadmap Section (Now a Collapsible Accordion) -->
+  <section id="roadmap">
+    <div class="container">
+      <div class="section-title">
+        <h2>Your Complete  Roadmap</h2>
+        <p class="muted">A step-by-step guide to maximize your potential throughout your degree.</p>
+      </div>
+      <div class="roadmap-accordion">
+        <div class="accordion-item">
+          <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">
+            <h3>First Year: <span class="text-special">Foundation</span></h3>
+            <span class="arrow">▶</span>
+          </div>
+          <div class="accordion-content">
+            <ul class="muted">
+              <li>Master fundamentals of C/Python.</li>
+              <li>Build strong logical & problem-solving skills.</li>
+              <li>Learn basics of Git & GitHub for version control.</li>
+              <li>Excel in core subjects like Maths & Physics.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">
+            <h3>Second Year: <span class="text-special">Specialization</span></h3>
+            <span class="arrow">▶</span>
+          </div>
+          <div class="accordion-content">
+            <ul class="muted">
+              <li>Learn core Data Structures & Algorithms (DSA).</li>
+              <li>Choose a domain: Web Dev, AI/ML, or IoT.</li>
+              <li>Build your first major project in your chosen domain.</li>
+              <li>Start solving intermediate coding problems on platforms like LeetCode.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">
+            <h3>Third Year: <span class="text-special-2">Portfolio & Internships</span></h3>
+            <span class="arrow">▶</span>
+          </div>
+          <div class="accordion-content">
+            <ul class="muted">
+              <li>Build a significant, full-stack project for your resume.</li>
+              <li>Apply for and complete your first industry internship.</li>
+              <li>Contribute to open-source projects in your area of expertise.</li>
+              <li>Develop soft skills like communication and teamwork.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" tabindex="0" role="button" aria-expanded="false">
+            <h3>Fourth Year: <span class="text-brand">Placement & Career</span></h3>
+            <span class="arrow">▶</span>
+          </div>
+          <div class="accordion-content">
+            <ul class="muted">
+              <li>Refine your resume and LinkedIn profile.</li>
+              <li>Practice for interviews and coding tests of target companies.</li>
+              <li>Network with professionals and alumni in your desired field.</li>
+              <li>Secure a full-time job offer and prepare for your career.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions -->
+  <section id="solutions">
+    <div class="container">
+      <div class="section-title">
+        <h2>How GetIntern Helps You</h2>
+        <p class="muted">Click on a section to learn more.</p>
+      </div>
+      <div class="grid">
+        <div class="card shadow-hover" data-solution="ai-matching">
+          <div class="icon">🤖</div>
+          <h3>AI-Powered Matching</h3>
+          <p class="muted">Our smart algorithm matches your skills and interests with the perfect internship opportunities.</p>
+        </div>
+        <div class="card shadow-hover" data-solution="skill-gap">
+          <div class="icon">🎓</div>
+          <h3>Skill Gap Analysis</h3>
+          <p class="muted">Identify the exact skills you need for your dream role and get personalized learning paths.</p>
+        </div>
+        <div class="card shadow-hover" data-solution="gamified-learning">
+          <div class="icon">🎮</div>
+          <h3>Gamified Learning</h3>
+          <p class="muted">Learn through daily quizzes, earn badges, and compete on leaderboards to make skill-building fun.</p>
+        </div>
+        <div class="card shadow-hover" data-solution="industry-connections">
+          <div class="icon">🏢</div>
+          <h3>Industry Connections</h3>
+          <p class="muted">Get access to our network of top companies and startups actively hiring interns.</p>
+        </div>
+        <div class="card shadow-hover" data-solution="blockchain-certs">
+          <div class="icon">🔐</div>
+          <h3>Blockchain Certificates</h3>
+          <p class="muted">Securely store and share your verified course and internship certificates with employers.</p>
+        </div>
+        <div class="card shadow-hover" data-solution="global-opps">
+          <div class="icon">🌐</div>
+          <h3>Global Opportunities</h3>
+          <p class="muted">Find remote and international internships to get a global perspective and experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Mentorship Section -->
+  <section id="mentorship" style="background: #f8fafc">
+    <div class="container">
+        <div class="section-title">
+            <h2>Career Mentorship</h2>
+            <p class="muted">Get personalized guidance from industry experts to accelerate your career.</p>
+        </div>
+        <div class="grid" style="grid-template-columns: 1fr;">
+            <div class="card special-card shadow-hover">
+                <div class="icon">👩‍🎓</div>
+                <h3>Mentee Benefits</h3>
+                <ul class="muted">
+                    <li>Receive one-on-one advice for career paths.</li>
+                    <li>Get project and resume feedback from professionals.</li>
+                    <li>Learn about real-world industry trends and needs.</li>
+                    <li>Build a valuable network for future job opportunities.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- Platform Features (tabs) -->
+  <section id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Platform Features</h2>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true" data-tab="f1">Smart Tech</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="f2">Engagement</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="f3">Tech Stack</button>
+        </div>
+      </div>
+
+      <div id="f1" class="tab-panel active grid" role="tabpanel">
+        <div class="card shadow-hover"><div class="icon">✨</div><h3>AI Skill Matching</h3><p class="muted">Our core ML model connects your profile to hyper-relevant job descriptions.</p></div>
+        <div class="card shadow-hover"><div class="icon">🔮</div><h3>Skill Gap Predictor</h3><p class="muted">Analyzes your goal and tells you what skills to learn next to be job-ready.</p></div>
+        <div class="card shadow-hover"><div class="icon">💬</div><h3>Smart Chatbot</h3><p class="muted">Get instant answers to your career questions 24/7 from our AI-powered assistant.</p></div>
+      </div>
+      <div id="f2" class="tab-panel grid" role="tabpanel">
+        <div class="card shadow-hover"><div class="icon">🏆</div><h3>Leaderboards</h3><p class="muted">Compete with peers in skill challenges and see where you rank among top talent.</p></div>
+        <div class="card shadow-hover"><div class="icon">🏅</div><h3>Rewards & Badges</h3><p class="muted">Earn verifiable badges for completing courses and projects to showcase on your profile.</p></div>
+        <div class="card shadow-hover"><div class="icon">🧠</div><h3>Daily/Weekly Quizzes</h3><p class="muted">Stay sharp and reinforce your learning with quick, engaging quizzes on key topics.</p></div>
+      </div>
+      <div id="f3" class="tab-panel grid" role="tabpanel">
+        <div class="card shadow-hover"><div class="icon">📱</div><h3>Frontend</h3><p class="muted">Built with React Native & Flutter for a seamless mobile and web experience.</p></div>
+        <div class="card shadow-hover"><div class="icon">⚙️</div><h3>Backend</h3><p class="muted">Powered by robust and scalable Node.js & Django for high performance.</p></div>
+        <div class="card shadow-hover"><div class="icon">💾</div><h3>Database</h3><p class="muted">Utilizing MongoDB & PostgreSQL for flexible and reliable data management.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Showcase -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-title">
+        <h2>First-Year Project Ideas</h2>
+        <p class="muted">Start building your portfolio with these beginner-friendly projects.</p>
+        <div class="filters">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="web">Web Dev</button>
+          <button class="filter" data-filter="python">Python</button>
+          <button class="filter" data-filter="iot">IoT</button>
+        </div>
+      </div>
+      <div class="gallery">
+        <div class="item" data-tags="web"><div class="item-icon">🌐</div><h4>Personal Portfolio</h4></div>
+        <div class="item" data-tags="python"><div class="item-icon">🐍</div><h4>Automation Script</h4></div>
+        <div class="item" data-tags="iot"><div class="item-icon">☁️</div><h4>Home Weather Station</h4></div>
+        <div class="item" data-tags="web"><div class="item-icon">✍️</div><h4>Simple Blog</h4></div>
+        <div class="item" data-tags="python iot"><div class="item-icon">🤖</div><h4>Web Scraper</h4></div>
+        <div class="item" data-tags="web python"><div class="item-icon">🔗</div><h4>URL Shortener</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Placement Preparation -->
+  <section id="placements">
+    <div class="container">
+      <div class="section-title">
+        <h2>Crack Your Dream Company</h2>
+        <p class="muted">Practice previous year's interview questions from top companies.</p>
+      </div>
+      <div class="grid">
+        <button class="company-btn" data-company="google">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48px" height="48px"><path fill="#FFC107" d="M24 9.5c3.2 0 6.4 1 8.8 2.8l6.4-6.4C35.2 3.8 29.8 2 24 2 15.6 2 8.4 6 4.4 12.5l7.5 5.8c2-3.3 5.3-5.3 12.1-5.3z"/><path fill="#4285F4" d="M46.4 24c0-1.5-.1-3-.4-4.5H24v8.5h12.9c-.8 4.4-3.4 8.2-7.5 10.9l7.5 5.8c4.6-4.3 7.2-10.7 7.2-18.2z"/><path fill="#0F9D58" d="M24 46c5.8 0 10.8-2 14.5-5.3l-7.5-5.8c-4.2 3.3-9.5 5.3-17 5.3-8.8 0-16.1-5.7-18.7-13.7l7.5-5.8c2 3.3 5.3 5.3 12.1 5.3z"/><path fill="#DB4437" d="M4.4 12.5c-.8 2.5-1.2 5.1-1.2 7.5s.4 5 1.2 7.5l7.5-5.8c-.8-2.5-.8-5.1 0-7.5l-7.5-5.8z"/></svg>
+          Google
+        </button>
+        <button class="company-btn" data-company="microsoft">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path fill="#f65314" d="M12.446 0H0v12.446h12.446z"/><path fill="#7ac142" d="M24 0H12.446v12.446H24z"/><path fill="#ffbb00" d="M12.446 11.554H0V24h12.446z"/><path fill="#3b96d9" d="M24 11.554H12.446V24H24z"/></svg>
+          Microsoft
+        </button>
+        <button class="company-btn" data-company="tcs">
+          <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path fill="#024B9A" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM12 19.5c-4.143 0-7.5-3.357-7.5-7.5S7.857 4.5 12 4.5s7.5 3.357 7.5 7.5-3.357 7.5-7.5 7.5zm.7-10.7h-1.4v2.7h1.4c1.1 0 2-.9 2-2s-.9-2-2-2zm0 4.1h-1.4v2.7h1.4c1.1 0 2-.9 2-2s-.9-2-2-2z"/></svg>
+          TCS
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- For Companies Section -->
+  <section id="companies" style="background: #f8fafc">
+    <div class="container">
+        <div class="section-title">
+            <h2>For Companies</h2>
+            <p class="muted">Find and hire the next generation of tech talent with ease.</p>
+        </div>
+        <div class="grid">
+            <div class="card shadow-hover">
+                <div class="icon">🔍</div>
+                <h3>Direct Talent Discovery</h3>
+                <p class="muted">Access a curated database of B.Tech students with verified skills, projects, and certificates.</p>
+            </div>
+            <div class="card shadow-hover">
+                <div class="icon">💼</div>
+                <h3>Streamlined Hiring</h3>
+                <p class="muted">Post internship and full-time job opportunities and manage applications from a single dashboard.</p>
+            </div>
+            <div class="card shadow-hover">
+                <div class="icon">📈</div>
+                <h3>Skill Gap Analytics</h3>
+                <p class="muted">Receive insights into student skill trends and hiring analytics to optimize your talent pipeline.</p>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:36px">
+            <a href="#contact" class="btn">Register Your Company</a>
+        </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-title">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="grid faq">
+        <div>
+          <div class="q">Is it too early for internships in my first year?<span>＋</span></div>
+          <div class="a">Not at all! It's the perfect time to build a strong foundation. While most companies hire from 2nd/3rd year, having projects and skills early puts you way ahead of the competition.</div>
+        </div>
+        <div>
+          <div class="q">What programming language should I learn first?<span>＋</span></div>
+          <a class="a">We recommend starting with Python for its simplicity or C/C++ to build strong fundamental concepts. The key is to master one before moving to another.</a>
+        </div>
+        <div>
+          <div class="q">Do I need a high GPA to get a good internship?<span>＋</span></div>
+          <div class="a">A good GPA helps, but recruiters increasingly value practical skills, projects, and a passion for learning more than just grades. A strong portfolio can often outweigh a moderate GPA.</div>
+        </div>
+        <div>
+          <div class="q">How exactly does GetIntern help me stand out?<span>＋</span></div>
+          <div class="a">We provide a structured roadmap, help you identify and fill your skill gaps, and give you a platform to showcase your verified projects and certificates directly to recruiters.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Get In Touch</h2>
+        <p class="muted">Have questions? We'd love to hear from you.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Send us a Message</h3>
+          <form id="contactForm" novalidate>
+            <div class="inline">
+              <input required name="name" placeholder="Your name" />
+              <input required type="email" name="email" placeholder="Email" />
+            </div>
+            <select name="topic">
+              <option>General Inquiry</option>
+              <option>Partnership</option>
+              <option>Technical Support</option>
+            </select>
+            <textarea required name="message" rows="4" placeholder="Your Message"></textarea>
+            <button class="btn right" type="submit">Send Message</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Contact Information</h3>
+          <ul class="muted" style="list-style:none; padding:0; display:flex; flex-direction:column; gap:10px;">
+            <li><strong>Email:</strong> support@getintern.com</li>
+            <li><strong>For Colleges:</strong> university@getintern.com</li>
+            <li><strong>For Companies:</strong> corporate@getintern.com</li>
+          </ul>
+          <div class="spacer"></div>
+          <div class="chip">Tip</div>
+          <p class="muted">Follow us on social media for daily tips, success stories, and new internship alerts!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <button class="btn to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> GetIntern — Your First Step to a Dream Career. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Generic Modal for questions -->
+  <dialog id="questionModal" class="glass" style="border:none;border-radius:16px;padding:18px;max-width:600px;background:var(--surface)">
+    <form method="dialog">
+      <h3 id="question-modal-title" style="margin:.2rem 0 .35rem"></h3>
+      <div id="question-modal-content" class="muted"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:20px">
+        <button class="btn secondary">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Success modal -->
+  <dialog id="successModal" class="glass" style="border:none;border-radius:16px;padding:18px;max-width:420px">
+    <form method="dialog" style="margin:0">
+      <h3 style="margin:.2rem 0 .35rem">Message sent! ✅</h3>
+      <p class="muted">Thanks for reaching out. We'll get back to you shortly.</p>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px">
+        <button class="btn secondary">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Solution Info Modal -->
+  <dialog id="solutionModal" class="glass" style="border:none;border-radius:16px;padding:18px;max-width:420px">
+    <form method="dialog" style="margin:0">
+      <h3 id="solution-modal-title" style="margin:.2rem 0 .35rem"></h3>
+      <p id="solution-modal-content" class="muted"></p>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px">
+        <button class="btn secondary">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn?.addEventListener('click', ()=>{
+      document.body.classList.toggle('menu-open');
+    });
+    document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
+
+    // Scroll progress + back to top
+    const progress = document.getElementById('progress');
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', ()=>{
+      const sc = window.scrollY;
+      const h = document.body.scrollHeight - window.innerHeight;
+      if(progress) progress.style.width = (sc/h*100)+'%';
+      toTop?.classList.toggle('show', sc > 500);
+    });
+    toTop?.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Roadmap Accordion
+    const accordionHeaders = document.querySelectorAll('.accordion-header');
+    accordionHeaders.forEach(header => {
+      header.addEventListener('click', () => {
+        const content = header.nextElementSibling;
+        const arrow = header.querySelector('.arrow');
+
+        const isOpen = content.classList.contains('open');
+        
+        // Close any currently open items
+        document.querySelectorAll('.accordion-content.open').forEach(item => {
+          item.classList.remove('open');
+          item.previousElementSibling.classList.remove('open');
+        });
+        
+        // Open the clicked item if it was not already open
+        if (!isOpen) {
+          content.classList.add('open');
+          header.classList.add('open');
+        }
+      });
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(tab=>{
+      tab.addEventListener('click', ()=>{
+        document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected','false'));
+        tab.setAttribute('aria-selected','true');
+        document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+        const panel = document.getElementById(tab.dataset.tab);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    // Solutions modal
+    const solutionData = {
+        'ai-matching': {
+            title: 'AI-Powered Matching',
+            content: 'Our advanced AI algorithm analyzes your unique skills, projects, and career goals to connect you with the most relevant internship and job opportunities. This ensures you see the opportunities that are the best fit for your profile, saving you time and effort.'
+        },
+        'skill-gap': {
+            title: 'Skill Gap Analysis',
+            content: 'Our system identifies the key skills required for your dream job and compares them to your current abilities. We then create a personalized learning plan to help you acquire those skills, ensuring you are always ready for the next step in your career.'
+        },
+        'gamified-learning': {
+            title: 'Gamified Learning',
+            content: 'Learning new skills can be a challenge. We make it fun and engaging with a gamified platform that includes daily quizzes, points, badges, and a leaderboard. Compete with your peers and track your progress in a dynamic way.'
+        },
+        'industry-connections': {
+            title: 'Industry Connections',
+            content: 'We partner with a wide range of leading companies and innovative startups. Our platform gives you direct access to their internship and hiring processes, allowing you to bypass traditional application hurdles and get noticed by top recruiters.'
+        },
+        'blockchain-certs': {
+            title: 'Blockchain Certificates',
+            content: 'All your achievements on our platform, including course completions and projects, are certified on the blockchain. This provides a secure, tamper-proof, and verifiable record of your skills that you can proudly share with employers.'
+        },
+        'global-opps': {
+            title: 'Global Opportunities',
+            content: 'The world is your workplace. Our platform features remote and international internships, giving you the chance to gain global experience, work with diverse teams, and build a truly international resume.'
+        }
+    };
+    const solutionModal = document.getElementById('solutionModal');
+    const solutionModalTitle = document.getElementById('solution-modal-title');
+    const solutionModalContent = document.getElementById('solution-modal-content');
+    
+    document.querySelectorAll('.card[data-solution]').forEach(card => {
+        card.addEventListener('click', () => {
+            const key = card.dataset.solution;
+            const data = solutionData[key];
+            if (data) {
+                solutionModalTitle.textContent = data.title;
+                solutionModalContent.textContent = data.content;
+                solutionModal.showModal();
+            }
+        });
+    });
+
+    // Filters (gallery)
+    const filterBtns = document.querySelectorAll('.filter');
+    const items = document.querySelectorAll('.item');
+    filterBtns.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        filterBtns.forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+        const tag = btn.dataset.filter;
+        items.forEach(i=>{
+          const show = tag==='all' || i.dataset.tags.includes(tag);
+          i.style.display = show ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // FAQ accordions
+    document.querySelectorAll('.faq .q').forEach(q=>{
+      q.addEventListener('click', ()=>{ q.classList.toggle('open'); });
+    });
+
+    // Contact form
+    const form = document.getElementById('contactForm');
+    const modal = document.getElementById('successModal');
+    form?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      modal?.showModal();
+      form.reset();
+    });
+
+    // Placement Preparation Logic
+    const companyQuestions = {
+      google: [
+        "Given a list of words, find the number of words that are palindromes.",
+        "How would you design a URL shortening service like bit.ly?",
+        "Explain the difference between a process and a thread.",
+        "Given a sorted array and a value x, find the floor of x in the array.",
+        "What is a 'deadlock' and how can you prevent it?"
+      ],
+      microsoft: [
+        "Implement a function to reverse a linked list.",
+        "Find the first non-repeating character in a string.",
+        "Explain the concept of 'virtual memory'.",
+        "What are the different types of joins in SQL? Give examples.",
+        "Design a system to store and search through millions of user profiles."
+      ],
+      tcs: [
+        "Write a program to check if a number is a prime number.",
+        "Explain the concept of inheritance in object-oriented programming.",
+        "What is the difference between an array and a linked list?",
+        "Write an algorithm to find the factorial of a number.",
+        "What is a database index and why is it important?"
+      ]
+    };
+
+    const questionModal = document.getElementById('questionModal');
+    const questionModalTitle = document.getElementById('question-modal-title');
+    const questionModalContent = document.getElementById('question-modal-content');
+
+    document.querySelectorAll('[data-company]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const company = btn.dataset.company;
+        const questions = companyQuestions[company];
+        
+        questionModalTitle.textContent = `${company.charAt(0).toUpperCase() + company.slice(1)} Interview Questions`;
+        questionModalContent.innerHTML = questions.map(q => `<p>• ${q}</p>`).join('');
+        questionModal.showModal();
+      });
+    });
+
+    // Scroll spy for active nav link
+    const sections = Array.from(document.querySelectorAll('main[id], section[id]'));
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    const spy = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const id = entry.target.id;
+          navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#'+id));
+        }
+      });
+    },{threshold: 0.5});
+    sections.forEach(s=>spy.observe(s));
+
+    // Update year in footer
+    const yearEl = document.getElementById('year');
+    if (yearEl) year.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
